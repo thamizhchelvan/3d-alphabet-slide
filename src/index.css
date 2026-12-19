@@ -331,6 +331,25 @@ body,
   text-align: center;
 }
 
+.footer-credit {
+  font-size: 0.76rem;
+  color: #8b95a5;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.footer-credit a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.footer-credit a:hover {
+  opacity: 0.85;
+}
+
 .win-overlay {
   position: absolute;
   inset: 0;

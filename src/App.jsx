@@ -47,6 +47,9 @@ function saveBestStats(stats) {
 
 function loadSavedTheme() {
   try {
+    const params = new URLSearchParams(window.location.search);
+    const fromQuery = params.get('skin');
+    if (fromQuery && THEMES[fromQuery]) return fromQuery;
     const saved = localStorage.getItem(THEME_STORAGE_KEY);
     return saved && THEMES[saved] ? saved : 'obsidian';
   } catch {
@@ -390,6 +393,25 @@ export default function App() {
 
       <p className="hint-text">
         Click or tap any tile in line with the empty slot, or use Arrow keys / WASD.
+      </p>
+      <p className="footer-credit">
+        This 3D alphabet sliding game is an open source game, available in{' '}
+        <a
+          href="https://github.com/thamizhchelvan/3d-alphabet-slide"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          https://github.com/thamizhchelvan/3d-alphabet-slide
+        </a>{' '}
+        &amp; inspired by{' '}
+        <a
+          href="https://kalam.games/game/number-slide/"
+          title="Play 15 numbers puzzle online"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          15 Puzzle Online
+        </a>
       </p>
     </div>
   );
